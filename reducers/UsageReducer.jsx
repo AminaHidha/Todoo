@@ -1,25 +1,32 @@
 import React from 'react'
+const TYPE={
+    CHANGE_VALUE:'change-value',
+    CHANGE_COLOR:'change-color'
+}
 
 function UsageReducer(state,action) {
     switch(action.type){
-           case 'change-value':
+           case TYPE.CHANGE_VALUE:
             return {
                 ...state,
                 value:state.value+action.payload
             }
           
-           case 'change-color':
+           case TYPE.CHANGE_COLOR:
                return {
                 ...state,
-                color:state. action.payload
+                color:action.payload
             }
           
            
             default:
-                break;
+                return state;
             
           
     }
 }
 
 export default UsageReducer
+export {
+    TYPE
+}
